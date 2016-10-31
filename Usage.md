@@ -171,7 +171,7 @@ func openMapActionController() {
     //Then we tell the popover presentation controller, where the popover should appear
     if let popoverPresentationController = actionController.popoverPresentationController {
         popoverPresentationController.sourceView = self.tableView
-        popoverPresentationController.sourceRect = self.tableView.rectForRow(at: IndexPath(row: 0, section: 0))
+        popoverPresentationController.sourceRect = CGRect(...)
     }
     
     //Now just present the action controller using the standard iOS presentation method
