@@ -8,5 +8,4 @@ RMActionController is an iOS control for presenting any UIView in an UIActionShe
 * [How to migrate to the most current version of RMActionController](https://github.com/CooperRS/RMActionController/wiki/Migration)
 
 ## Further Infos
-* [Apps using RMActionController](https://github.com/CooperRS/RMActionController/wiki/Apps-using-RMActionController).
-* [What changed in the latest version of RMActionController](https://github.com/CooperRS/RMActionController/wiki/Changelog)
+* [Apps using RMActionController](https://github.com/CooperRS/RMActionController/wiki/Apps-using-RMActionController)
