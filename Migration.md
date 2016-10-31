@@ -20,7 +20,7 @@ As you can see, RMActionController has been dropped from the generic type. Now l
 @end
 ```
 
-Then your code to initialize a RMAction instance for a MapActionController should look like one of the following two examples:
+Then your code to initialize a RMAction instance for your MapActionController should look like one of the following two examples:
 
 ```objc
 RMAction *selectAction = [RMAction<RMActionController<MKMapView *> *> actionWithTitle:@"Select" style:RMActionStyleDone andHandler:^(RMActionController<MKMapView *> *controller) {
