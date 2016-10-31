@@ -154,7 +154,7 @@ In addition, RMActionController is a UIViewController. Therefore you can also se
     actionController.popoverPresentationController.sourceView = self.tableView;
     actionController.popoverPresentationController.sourceRect = CGRectMake(...);
     
-    //Now just present the date selection controller using the standard iOS presentation method
+    //Now just present the action controller using the standard iOS presentation method
     [self presentViewController:actionController animated:YES completion:nil];
 }
 ```
@@ -174,7 +174,7 @@ func openMapActionController() {
         popoverPresentationController.sourceRect = self.tableView.rectForRow(at: IndexPath(row: 0, section: 0))
     }
     
-    //Now just present the date selection controller using the standard iOS presentation method
+    //Now just present the action controller using the standard iOS presentation method
     present(actionController, animated: true, completion: nil)
 }
 ```
