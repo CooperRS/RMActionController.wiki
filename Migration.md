@@ -1,0 +1,1 @@
+This page will describe how to migrate from version 1 of RMActionController to version 1.1
