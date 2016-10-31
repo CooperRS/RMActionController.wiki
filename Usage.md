@@ -65,6 +65,7 @@ required override init?(style aStyle: RMActionControllerStyle, title aTitle: Str
 
 If you are using Swift you also need to to overwrite the initializer for NSCoder.
 
+#### Swift
 ```swift
 required init?(coder aDecoder: NSCoder) {
     super.init(coder: aDecoder);
