@@ -138,6 +138,46 @@ There are some options you might want to set before presenting your subclass of 
 * `disableMotionEffects`: Enables/Disables any motion effect when tilting your device while your subclass of RMActionController is being presented.
 * `disableBlurEffects`: Enables/Disables any blur effect when presenting your subclass of RMActionController. The background of RMActionController will not be blurred when disabled.
 
+In addition, RMActionController is a UIViewController. Therefore you can also set any property of UIViewController which might be necessary for presenting. For example, you might want to set the modal presentation style for adapting your subclass of RMActionController to the iPad. This might look as follows:
+
+#### Objective-C
+```objc
+- (IBAction)openMapActionController:(id)sender {
+    // Code as shown above
+    ...
+
+    //First we set the modal presentation style to the popover style
+    actionController.modalPresentationStyle = UIModalPresentationPopover;
+        
+    //Then we tell the popover presentation controller, where the popover should appear
+    actionController.popoverPresentationController.sourceView = self.tableView;
+    actionController.popoverPresentationController.sourceRect = CGRectMake(...);
+    
+    //Now just present the date selection controller using the standard iOS presentation method
+    [self presentViewController:actionController animated:YES completion:nil];
+}
+```
+
+#### Swift
+```swift
+func openMapActionController() {
+    // Code as shown above
+    ...
+
+    //First we set the modal presentation style to the popover style
+    actionController.modalPresentationStyle = UIModalPresentationStyle.popover
+    
+    //Then we tell the popover presentation controller, where the popover should appear
+    if let popoverPresentationController = actionController.popoverPresentationController {
+        popoverPresentationController.sourceView = self.tableView
+        popoverPresentationController.sourceRect = self.tableView.rectForRow(at: IndexPath(row: 0, section: 0))
+    }
+    
+    //Now just present the date selection controller using the standard iOS presentation method
+    present(actionController, animated: true, completion: nil)
+}
+```
+
 ## Final Note
 
 You may use RMActionController in both your main application and your action extension showing an user interface. RMActionController only uses APIs that are safe to be used in extensions, too.
