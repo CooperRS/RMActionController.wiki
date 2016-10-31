@@ -7,7 +7,7 @@ The definition of RMAction changed a little bit. Previously it looked like follo
 @interface RMAction<T : RMActionController<UIView *> *> : NSObject
 ```
 
-To make RMActionController compatible with Swift 3 it changed like follows:
+To make RMActionController compatible with Swift 3 it changed to this definition:
 
 ```objc
 @interface RMAction<T : UIView *> : NSObject
