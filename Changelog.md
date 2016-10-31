@@ -1,5 +1,3 @@
-## Changelog
-
 ### Version 1.1 (to be release)
 * Swift 3 compatible (required an API change, see [Migration](https://github.com/CooperRS/RMActionController/wiki/Migration) for more information on that)
 * Adapt UI for iOS 9 and 10
