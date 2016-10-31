@@ -31,23 +31,32 @@ class MapActionController: RMActionController<MKMapView> {
 
 ### Implementing your subclass
 
-When subclassing RMActionController you only have to overwrite one method. This method is called `actionControllerWithStyle:title:message:selectAction:andCancelAction:`. For example, your implementation may look like follows:
+When subclassing RMActionController you only have to overwrite one method. This method is called `actionControllerWithStyle:title:message:selectAction:andCancelAction:`. For example, if you want to present an MKMapView your implementation may look like follows:
 
 ```objc
 - (instancetype)initWithStyle:(RMActionControllerStyle)aStyle title:(NSString *)aTitle message:(NSString *)aMessage selectAction:(RMAction *)selectAction andCancelAction:(RMAction *)cancelAction {
-    self = [super initWithStyle:style title:aTitle message:aMessage selectAction:selectAction andCancelAction:cancelAction];
+    self = [super initWithStyle:aStyle title:aTitle message:aMessage selectAction:selectAction andCancelAction:cancelAction];
     if(self) {
         self.contentView = [[MKMapView alloc] initWithFrame:CGRectZero];
         self.contentView.translatesAutoresizingMaskIntoConstraints = NO;
-        self.contentView.accessibilityLabel = @"MapView";
         
-        NSDictionary *bindings = @{@"contentView": self.contentView};
-        [self.contentView addConstraints:[NSLayoutConstraint constraintsWithVisualFormat:@"V:[contentView(200)]" options:0 metrics:nil views:bindings]];
+        NSDictionary *bindings = @{@"mapView": self.contentView};
+        [self.contentView addConstraints:[NSLayoutConstraint constraintsWithVisualFormat:@"[mapView(>=300)]" options:0 metrics:nil views:bindings]];
+        [self.contentView addConstraints:[NSLayoutConstraint constraintsWithVisualFormat:@"V:[mapView(200)]" options:0 metrics:nil views:bindings]];
     }
     return self;
 }
 ```
 
 ```swift
-
+required override init?(style aStyle: RMActionControllerStyle, title aTitle: String?, message aMessage: String?, select selectAction: RMAction<MKMapView>?, andCancel cancelAction: RMAction<MKMapView>?) {
+        super.init(style: aStyle, title: aTitle, message: aMessage, select: selectAction, andCancel: cancelAction);
+        
+        self.contentView = MKMapView(frame: .zero)
+        self.contentView.translatesAutoresizingMaskIntoConstraints = false
+        
+        let bindings = ["contentView": self.contentView];
+        self.contentView.addConstraints(NSLayoutConstraint.constraints(withVisualFormat: "[contentView(>=300)]", options: NSLayoutFormatOptions(rawValue: 0), metrics: nil, views: bindings))
+        self.contentView.addConstraints(NSLayoutConstraint.constraints(withVisualFormat: "V:[contentView(200)]", options: NSLayoutFormatOptions(rawValue: 0), metrics: nil, views: bindings))
+    }
 ```
