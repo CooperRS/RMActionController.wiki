@@ -1,6 +1,6 @@
 This page will describe how to migrate from your current version of RMActionController to the latest version of RMActionController.
 
-### Version 1.1 (to be release)
+### Version 1.1.0 (to be release)
 The definition of RMAction changed a little bit. Previously it looked like follows:
 
 ```objc
