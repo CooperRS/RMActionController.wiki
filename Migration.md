@@ -36,7 +36,7 @@ RMAction *selectAction = [RMAction<MapActionController *> actionWithTitle:@"Sele
 }];
 ```
 
-As RMActionController version 1.1 dropped RMActionController from the generic of RMAction, you need to drop that reference on RMActionController. So your new code should look like follows:
+As RMActionController version 1.1 dropped RMActionController from the generic of RMAction, you need to drop that reference, too. So your new code should look like follows:
 
 ```objc
 RMAction *selectAction = [RMAction<MKMapView *> actionWithTitle:@"Select" style:RMActionStyleDone andHandler:^(RMActionController<MKMapView *> *controller) {
