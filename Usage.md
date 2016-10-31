@@ -15,7 +15,7 @@ The remainder of this wiki page will explain how to create a subclass of RMActio
 
 ### Creating your subclass
 
-First create your own subclass of RMActionController. I assume you know how to do that. When creating your subclass you can specify a generic type. This type should be set to the class of the content view you are about to show. For example, if you are planning to present an MKMapView, the generic should be set to MKMapView.
+First create your own subclass of RMActionController. I assume you know how to do that. When creating your subclass you can specify a generic type. This type should be set to the class of the content view you are about to show. For example, if you are planning to present an MKMapView, the generic should be set to MKMapView. However, the generic type must be UIView or a subtype of UIView.
 
 #### Objective-C
 ```objc
@@ -132,4 +132,12 @@ func openMapActionController() {
 }
 ```
 
-There are some options you might want to set before presenting your subclass of RMActionController.
+There are some options you might want to set before presenting your subclass of RMActionController:
+
+* `disableBouncingEffects`: Enables/Disables any bouncing effect when presenting your subclass of RMActionController.
+* `disableMotionEffects`: Enables/Disables any motion effect when tilting your device while your subclass of RMActionController is being presented.
+* `disableBlurEffects`: Enables/Disables any blur effect when presenting your subclass of RMActionController. The background of RMActionController will not be blurred when disabled.
+
+## Final Note
+
+You may use RMActionController in both your main application and your action extension showing an user interface. RMActionController only uses APIs that are safe to be used in extensions, too.
