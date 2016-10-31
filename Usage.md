@@ -63,6 +63,8 @@ required override init?(style aStyle: RMActionControllerStyle, title aTitle: Str
 }
 ```
 
+Please make sure to set the contentView property of RMActionController to the content view you want to show. This property will be the only way for you to access the content view in any callbacks. Also, if the contentView is not set RMActionController will throw an exception when presenting.
+
 If you are using Swift you also need to to overwrite the initializer for NSCoder.
 
 #### Swift
