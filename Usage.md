@@ -97,6 +97,7 @@ override var disableBlurEffectsForContentView:Bool {
 ```
 
 ## Presentation
+
 Presenting your subclass of RMActionController works by using standard Apple API.
 
 #### Objective-C
@@ -134,6 +135,8 @@ func openMapActionController() {
     present(actionController, animated: true, completion: nil)
 }
 ```
+
+## Advanced Options
 
 There are some options you might want to set before presenting your subclass of RMActionController:
 
