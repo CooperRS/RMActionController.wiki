@@ -109,7 +109,7 @@ Presenting your subclass of RMActionController works by using standard Apple API
     
     RMMapActionController *actionController = [RMMapActionController actionControllerWithStyle:RMActionControllerStyleWhite title:@"Test" message:@"This is a map action controller.\nPlease select a location and tap 'Select' or 'Cancel'." selectAction:selectAction andCancelAction:cancelAction];
     
-    //Now just present the date selection controller using the standard iOS presentation method
+    //Now just present the action controller using the standard iOS presentation method
     [self presentViewController:actionController animated:YES completion:nil];
 }
 ```
@@ -127,7 +127,7 @@ func openMapActionController() {
     
     let actionController = MapActionController(style: .white, title: "Test", message: "This is a map action controller.\nPlease choose a date and press 'Select' or 'Cancel'.", select: selectAction, andCancel: cancelAction)
     
-    //Now just present the date selection controller using the standard iOS presentation method
+    //Now just present the action controller using the standard iOS presentation method
     present(actionController, animated: true, completion: nil)
 }
 ```
