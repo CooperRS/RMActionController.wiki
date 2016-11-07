@@ -1,6 +1,6 @@
 This page will describe how to migrate from your current version of RMActionController to the latest version of RMActionController.
 
-### Version 1.1.0 (to be release)
+## Version 1.1.0
 The definition of RMAction changed a little bit. Previously it looked like follows:
 
 ```objc
@@ -44,17 +44,17 @@ RMAction *selectAction = [RMAction<MKMapView *> actionWithTitle:@"Select" style:
 }];
 ```
 
-### Version 1.0.5
+## Version 1.0.5
 No migration required
 
-### Version 1.0.4
+## Version 1.0.4
 No migration required
 
-### Version 1.0.3
+## Version 1.0.3
 No migration required
 
-### Version 1.0.2
+## Version 1.0.2
 No migration required
 
-### Version 1.0.1
+## Version 1.0.1
 No migration required
