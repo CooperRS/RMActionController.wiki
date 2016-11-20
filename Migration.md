@@ -1,5 +1,8 @@
 This page will describe how to migrate from your current version of RMActionController to the latest version of RMActionController.
 
+## Version 1.2.0
+No migration required
+
 ## Version 1.1.0
 The definition of RMAction changed a little bit. Previously it looked like follows:
 
