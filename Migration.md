@@ -1,5 +1,9 @@
 This page will describe how to migrate from your current version of RMActionController to the latest version of RMActionController.
 
+## Version 1.3.1
+
+This update disabled the blur effects for the background by default. If you want this blur effect to be enabled you need to set `disableBlurEffectsForBackground` to `false`.
+
 ## Version 1.3.0
 No migration required
 
